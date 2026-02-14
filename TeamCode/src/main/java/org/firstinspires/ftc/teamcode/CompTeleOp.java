@@ -7,7 +7,7 @@ import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 
 @TeleOp
-public class LimelightTeleOp extends OpMode {
+public class CompTeleOp extends OpMode {
     private DcMotor frontLeft;
     private DcMotor frontRight;
     private DcMotor backLeft;
@@ -78,6 +78,11 @@ public class LimelightTeleOp extends OpMode {
 
         if (gamepad1.aWasPressed()) {
             flywheelEnabled = !flywheelEnabled;
+        }
+
+        if(gamepad1.yWasPressed()) {
+            flywheelPower = -flywheelPower;
+            motorPower = -motorPower;
         }
     }
 
